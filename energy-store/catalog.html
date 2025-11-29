@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru" class="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Каталог — EnergyStore</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0C0E1A', 
+              neon: '#6C5CE7',    
+              accent: '#FF9F1A'   
+            }
+          },
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+            oswald: ['Oswald', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    
+    :root {
+      --bg: #ffffff;
+      --card: #f8fafc;
+      --text: #0b1220;
+    }
+    html.dark {
+      --bg: #0C0E1A;
+      --card: #0f1724;
+      --text: #e6e9f2;
+    }
+   
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-family, 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial);
+    }
+  </style>
+<style>input, textarea { color: #000; }</style>
+</head>
+<body class="min-h-screen antialiased">
+  
+  <header class="w-full py-4 px-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-[color:var(--bg)] border border-brand-neon flex items-center justify-center text-brand-neon font-oswald">EN</div>
+      <div>
+        <h1 class="text-lg font-oswald">BoostHub</h1>
+        <p class="text-xs">Энергетики — быстро. ярко. современно.</p>
+      </div>
+    </a>
+
+    <nav class="flex items-center gap-4">
+      
+      <div class="relative group">
+        <a href="catalog.html" class="px-3 py-2 rounded-md hover:bg-brand-neon/10">Каталог</a>
+        
+        <div class="absolute right-0 mt-2 w-48 bg-white dark:bg-[#081026] rounded-md shadow-lg opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all p-3 z-10">
+          <a href="catalog.html#by-flavor" class="block py-1 hover:text-brand-neon">По вкусу</a>
+          <a href="catalog.html#by-brand" class="block py-1 hover:text-brand-neon">По бренду</a>
+        </div>
+      </div>
+
+      <a href="promotions.html" class="px-3 py-2 rounded-md hover:bg-brand-neon/10">Акции</a>
+      <a href="news.html" class="px-3 py-2 rounded-md hover:bg-brand-neon/10">Новинки</a>
+      <a href="profile.html" class="px-3 py-2 rounded-md hover:bg-brand-neon/10">Профиль</a>
+
+      
+      <button id="themeToggle" aria-label="Переключить тему" class="ml-4 px-3 py-2 rounded-md border">
+        Тема
+      </button>
+    </nav>
+  </header>
+
+  <main class="px-6">
+
+<section class="max-w-6xl mx-auto">
+  <h2 class="text-2xl font-oswald mb-4">Каталог</h2>
+
+
+  <div id="filters" class="flex gap-4 mb-6">
+    <div>
+      <h4 class="font-semibold mb-2">По вкусу</h4>
+      <div class="flex gap-2">
+       
+        <button class="px-3 py-1 border rounded" data-filter="berry">Ягодные</button>
+        <button class="px-3 py-1 border rounded" data-filter="citrus">Цитрусовые</button>
+      </div>
+    </div>
+    <div id="by-brand">
+      <h4 class="font-semibold mb-2">По бренду</h4>
+      <div class="flex gap-2">
+        <button class="px-3 py-1 border rounded" data-brand="Adrenalin">Adrenalin</button>
+        <button class="px-3 py-1 border rounded" data-brand="Drive">Drive</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  
+  <div class="p-4 rounded-lg flex flex-col"
+       data-flavor="berry"
+       data-brand="Drive"
+       style="background:var(--card); min-height:420px;">
+
+    <div class="w-full h-56 overflow-hidden rounded-md flex items-center justify-center bg-black">
+      <img src="../images/Drive ягодный.jpg" class="object-contain h-full" />
+    </div>
+
+    <div class="flex flex-col flex-grow mt-3">
+      <h4 class="font-oswald text-lg">Drive ягодный</h4>
+      <p class="text-sm mb-3">449 мл — 1 банка</p>
+
+      <div class="mt-auto flex items-center justify-between">
+        <span class="text-xl font-bold">90 ₽</span>
+        <button class="px-3 py-1 rounded-md bg-brand-neon text-white">Купить</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="p-4 rounded-lg flex flex-col"
+       data-flavor="citrus"
+       data-brand="Adrenalin"
+       style="background:var(--card); min-height:420px;">
+
+    <div class="w-full h-56 overflow-hidden rounded-md flex items-center justify-center bg-black">
+      <img src="../images/Adrenalin цитрус.jpg" class="object-contain h-full" />
+    </div>
+
+    <div class="flex flex-col flex-grow mt-3">
+      <h4 class="font-oswald text-lg">Adrenalin цитрус</h4>
+      <p class="text-sm mb-3">500 мл — 1 банка</p>
+
+      <div class="mt-auto flex items-center justify-between">
+        <span class="text-xl font-bold">120 ₽</span>
+        <button class="px-3 py-1 rounded-md bg-brand-neon text-white">Купить</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="p-4 rounded-lg flex flex-col"
+       data-flavor="citrus"
+       data-brand="Drive"
+       style="background:var(--card); min-height:420px;">
+
+    <div class="w-full h-56 overflow-hidden rounded-md flex items-center justify-center bg-black">
+      <img src="../images/Drive цитрус.jpg" class="object-contain h-full" />
+    </div>
+
+    <div class="flex flex-col flex-grow mt-3">
+      <h4 class="font-oswald text-lg">Drive цитрус</h4>
+      <p class="text-sm mb-3">500 мл — 1 банка</p>
+
+      <div class="mt-auto flex items-center justify-between">
+        <span class="text-xl font-bold">90 ₽</span>
+        <button class="px-3 py-1 rounded-md bg-brand-neon text-white">Купить</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="p-4 rounded-lg flex flex-col"
+       data-flavor="berry"
+       data-brand="Adrenalin"
+       style="background:var(--card); min-height:420px;">
+
+    <div class="w-full h-56 overflow-hidden rounded-md flex items-center justify-center bg-black">
+      <img src="../images/Adrenalin ягодный1.jpg" class="object-contain h-full" />
+    </div>
+
+    <div class="flex flex-col flex-grow mt-3">
+      <h4 class="font-oswald text-lg">Adrenalin ягодный</h4>
+      <p class="text-sm mb-3">449 мл — 1 банка</p>
+
+      <div class="mt-auto flex items-center justify-between">
+        <span class="text-xl font-bold">110 ₽</span>
+        <button class="px-3 py-1 rounded-md bg-brand-neon text-white">Купить</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+  
+  (function() {{
+    const prodContainer = document.getElementById('products');
+    const prodCards = Array.from(prodContainer.children);
+    document.getElementById('filters').addEventListener('click', (e) => {{
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const flavor = btn.dataset.filter;
+      const brand = btn.dataset.brand;
+      prodCards.forEach(card => {{
+        let show = true;
+        if (flavor) show = card.dataset.flavor === flavor;
+        if (brand) show = card.dataset.brand === brand;
+        card.style.display = show ? '' : 'none';
+      }});
+    }});
+  }})();
+</script>
+
+  </main>
+
+
+  
+  <script>
+    
+    (function() {{
+      const html = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {{
+        html.classList.add('dark');
+      }} else {{
+        html.classList.remove('dark');
+      }}
+      
+      btn && btn.addEventListener('click', () => {{
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      }});
+    }})();
+  </script>
+</body>
+</html>
